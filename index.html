@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#0e0f11"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#f7f6f2"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Tuner" />
+    <title>Tuner</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="title-row">
+          <h1 class="app-title">Tuner</h1>
+          <span class="ref-pitch">A4 · 440 Hz</span>
+        </div>
+        <nav
+          id="instrument-tabs"
+          class="tabs"
+          role="tablist"
+          aria-label="Instrument"
+        ></nav>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <div id="dial" class="dial">
+          <svg
+            class="gauge"
+            viewBox="0 0 320 185"
+            aria-hidden="true"
+          >
+            <g id="gauge-ticks"></g>
+            <g id="gauge-needle" class="needle">
+              <line x1="160" y1="162" x2="160" y2="42" class="needle-shaft" />
+              <circle cx="160" cy="162" r="5.5" class="needle-pivot" />
+            </g>
+          </svg>
+
+          <div class="readout">
+            <div class="note-row">
+              <span class="dir dir-flat" aria-hidden="true">♭</span>
+              <div class="note-main">
+                <span id="note-letter" class="note-letter">—</span>
+                <span id="note-octave" class="note-octave"></span>
+              </div>
+              <span class="dir dir-sharp" aria-hidden="true">♯</span>
+            </div>
+            <div class="metrics">
+              <span id="cents-label" class="cents">Tap Start to tune</span>
+              <span id="freq-label" class="freq"></span>
+            </div>
+          </div>
+        </div>
+        <p id="mode-hint" class="mode-hint">Auto detect</p>
+      </section>
+
+      <section id="strings-wrap" class="strings-wrap">
+        <div
+          id="strings-list"
+          class="strings"
+          role="group"
+          aria-label="Strings"
+        ></div>
+      </section>
+
+      <footer class="controls">
+        <button
+          id="mic-btn"
+          type="button"
+          class="mic-btn"
+          aria-pressed="false"
+        >
+          <svg
+            class="mic-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="9" y="2" width="6" height="12" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+          </svg>
+          <span id="mic-label">Start</span>
+        </button>
+        <p id="error-msg" class="error-msg" role="alert" hidden></p>
+      </footer>
+    </main>
+  </body>
+</html>

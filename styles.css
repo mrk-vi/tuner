@@ -1,0 +1,481 @@
+:root {
+  --bg: #0e0f11;
+  --surface: #17191d;
+  --surface-raised: #202329;
+  --border: #2a2e36;
+  --text: #f4f3ef;
+  --muted: #8e929b;
+  --tick: #3e434d;
+  --tick-major: #6e7380;
+  --in-tune: #34d399;
+  --in-tune-soft: rgba(52, 211, 153, 0.14);
+  --off-pitch: #f59e0b;
+  --off-pitch-soft: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-raised: #efede7;
+    --border: #e2dfd7;
+    --text: #16181d;
+    --muted: #6e717a;
+    --tick: #d4d1c9;
+    --tick-major: #8b8e96;
+    --in-tune: #059669;
+    --in-tune-soft: rgba(5, 150, 105, 0.12);
+    --off-pitch: #d97706;
+    --off-pitch-soft: rgba(217, 119, 6, 0.12);
+    --danger: #dc2626;
+    --shadow: 0 10px 30px rgba(22, 24, 29, 0.08);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--in-tune);
+  outline-offset: 2px;
+}
+
+.app {
+  width: 100%;
+  max-width: 460px;
+  height: 100dvh;
+  margin: 0 auto;
+  padding:
+    calc(16px + env(safe-area-inset-top))
+    20px
+    calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ref-pitch {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tab {
+  padding: 9px 4px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.is-active {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dial {
+  width: 100%;
+  max-width: 340px;
+  padding: 18px 16px 20px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dial.is-in-tune {
+  border-color: var(--in-tune);
+  box-shadow: 0 0 0 1px var(--in-tune-soft), var(--shadow);
+}
+
+.dial.is-holding .readout {
+  opacity: 0.45;
+}
+
+.gauge {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  overflow: visible;
+}
+
+.gauge-arc {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.tick {
+  stroke: var(--tick);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.tick-major {
+  stroke: var(--tick-major);
+  stroke-width: 2;
+}
+
+.tick-zero {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  transition: stroke 0.2s ease;
+}
+
+.dial.is-in-tune .tick-zero {
+  stroke: var(--in-tune);
+}
+
+.tick-label {
+  fill: var(--muted);
+  font-size: 9.5px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.tick-label-zero {
+  fill: var(--text);
+}
+
+.needle-shaft {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke 0.18s ease;
+}
+
+.needle-pivot {
+  fill: var(--muted);
+  transition: fill 0.18s ease;
+}
+
+.dial.is-active .needle-shaft,
+.dial.is-active .needle-pivot {
+  stroke: var(--off-pitch);
+  fill: var(--off-pitch);
+}
+
+.dial.is-in-tune .needle-shaft,
+.dial.is-in-tune .needle-pivot {
+  stroke: var(--in-tune);
+  fill: var(--in-tune);
+}
+
+.readout {
+  width: 100%;
+  margin-top: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.note-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.dir {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--tick);
+  opacity: 0.35;
+  transition: color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+
+.dial.is-flat .dir-flat {
+  color: var(--off-pitch);
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.dial.is-sharp .dir-sharp {
+  color: var(--off-pitch);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.note-main {
+  min-width: 96px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.note-letter {
+  font-size: clamp(2.75rem, 10vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.note-octave {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.dial.is-in-tune .note-letter {
+  color: var(--in-tune);
+}
+
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 22px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cents {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dial.is-active .cents {
+  color: var(--off-pitch);
+}
+
+.dial.is-in-tune .cents {
+  color: var(--in-tune);
+  font-weight: 600;
+}
+
+.freq {
+  color: var(--muted);
+}
+
+.mode-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-height: 18px;
+}
+
+.strings-wrap {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.strings-wrap.is-empty {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.strings {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.string-pill {
+  flex: 1;
+  max-width: 64px;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.12s ease;
+}
+
+.string-pill:active {
+  transform: scale(0.96);
+}
+
+.string-num {
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.string-note {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.string-oct {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 1px;
+}
+
+.string-pill.is-detected {
+  border-color: var(--off-pitch);
+  background: var(--off-pitch-soft);
+}
+
+.string-pill.is-in-tune {
+  border-color: var(--in-tune);
+  background: var(--in-tune-soft);
+}
+
+.string-pill.is-locked {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mic-btn {
+  width: 100%;
+  height: 54px;
+  border-radius: 16px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.12s ease;
+}
+
+.mic-btn:active {
+  transform: scale(0.985);
+}
+
+.mic-btn.is-active {
+  background: var(--surface);
+  color: var(--in-tune);
+  border: 1px solid var(--in-tune);
+}
+
+.mic-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.error-msg {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--danger);
+  text-align: center;
+  line-height: 1.35;
+}
+
+@media (max-height: 640px) {
+  .dial {
+    padding: 12px 14px 14px;
+  }
+
+  .gauge {
+    max-width: 240px;
+  }
+
+  .string-pill {
+    height: 48px;
+  }
+}
